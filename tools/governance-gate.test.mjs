@@ -11,10 +11,10 @@ function fixture() {
     { ...meta, commit: "abc", controls: catalog.controls.map(c => ({ id: c.id, status: "pass", evidence: "test reference" })) }
   ];
 }
-test("catalog covers 64 original requirements", () => {
+test("catalog covers 74 mapped requirements", () => {
   const sources = catalog.controls.flatMap(c => c.sources);
-  assert.equal(sources.length, 64);
-  assert.equal(new Set(sources).size, 64);
+  assert.equal(sources.length, 74);
+  assert.equal(new Set(sources).size, 74);
 });
 test("complete evidence passes structural gate", () => {
   assert.deepEqual(validate(catalog, ...fixture(), "abc"), []);
