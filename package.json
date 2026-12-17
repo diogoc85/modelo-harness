@@ -1,9 +1,11 @@
 {
   "name": "codex-software-template",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
   "packageManager": "pnpm@11.9.0",
-  "engines": { "node": ">=22.13.0" },
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "scripts": {
     "dev": "pnpm --filter @repo/web --filter @repo/api --parallel dev",
     "build": "pnpm -r run build",
@@ -15,7 +17,8 @@
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
     "audit:security": "pnpm audit --audit-level high",
     "harness:audit": "node tools/harness-audit.mjs",
-    "verify": "node tools/verify.mjs"
+    "verify": "node tools/verify.mjs",
+    "governance:gate": "node tools/governance-gate.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "1.5.3",
