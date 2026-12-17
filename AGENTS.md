@@ -101,3 +101,7 @@ untracked.
   responsibility, use `classify-delivery-model` before implementation planning.
 - Use `execute-plan-with-agents` only when the user explicitly requests subagents, delegation,
   parallel agents or multi-agent work and the approved plan has independent, non-overlapping tasks.
+
+## Engineering governance
+
+Before implementation planning or handoff ingestion, read `docs/architecture/ENGINEERING_GOVERNANCE.md` and `.harness/engineering-governance.json`. Validate the approved `project-context/governance-plan.json` against all 28 controls; standalone projects must prepare an approved plan before release. Record applicability and human approval; never fabricate evidence. Before release run `node tools/governance-gate.mjs` and existing verification commands. A structural pass is not a security or legal certification. Block release on missing, pending, failed or stale evidence; do not bypass the gate.
