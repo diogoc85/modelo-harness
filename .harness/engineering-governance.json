@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "controls": [
     {
       "id": "EG-01",
@@ -122,10 +122,11 @@
         "B11",
         "B12",
         "B13",
-        "B14"
+        "B14",
+        "C4"
       ],
       "trigger": "personal",
-      "evidence": "inventário, finalidade, base legal, minimização e aviso de privacidade"
+      "evidence": "inventário, finalidade, base legal, minimização e aviso de privacidade; formulários com finalidade, base legal, campos mínimos e aviso contextual"
     },
     {
       "id": "EG-13",
@@ -288,6 +289,47 @@
       ],
       "trigger": "all",
       "evidence": "orçamento de desempenho, carga conforme risco e métricas"
+    },
+    {
+      "id": "EG-29",
+      "title": "Acessibilidade digital",
+      "sources": [
+        "C11",
+        "C12",
+        "C13",
+        "C14"
+      ],
+      "trigger": "ui",
+      "evidence": "WCAG 2.2 AA como referência; auditoria manual e automatizada, textos alternativos, contraste, teclado, foco, semântica e leitores de tela"
+    },
+    {
+      "id": "EG-30",
+      "title": "Usabilidade e interfaces responsáveis",
+      "sources": [
+        "C15"
+      ],
+      "trigger": "ui",
+      "evidence": "ações claras, labels, erros compreensíveis, confirmação de ações destrutivas, feedback e ausência de dark patterns"
+    },
+    {
+      "id": "EG-31",
+      "title": "Analytics e rastreamento",
+      "sources": [
+        "C8",
+        "C9"
+      ],
+      "trigger": "tracking",
+      "evidence": "inventário de scripts, base legal, bloqueio pré-consentimento quando exigido, revogação e testes de requisições sem dados pessoais indevidos"
+    },
+    {
+      "id": "EG-32",
+      "title": "Conformidade jurídica e propriedade intelectual",
+      "sources": [
+        "C18",
+        "C20"
+      ],
+      "trigger": "all",
+      "evidence": "matriz de jurisdições e leis aplicáveis, revisão proporcional ao risco, inventário e evidências de licenças e direitos de imagem"
     }
   ],
   "triggers": {
@@ -304,6 +346,8 @@
     "billing": "cobrança",
     "marketing": "publicidade",
     "ai": "uso de IA",
-    "persistent": "dados persistentes"
+    "persistent": "dados persistentes",
+    "ui": "interface utilizada por pessoas",
+    "tracking": "analytics ou rastreamento"
   }
 }
