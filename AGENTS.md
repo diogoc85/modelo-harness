@@ -105,3 +105,5 @@ untracked.
 ## Engineering governance
 
 Before implementation planning or handoff ingestion, read `docs/architecture/ENGINEERING_GOVERNANCE.md` and `.harness/engineering-governance.json`. Validate the approved `project-context/governance-plan.json` against all 28 controls; standalone projects must prepare an approved plan before release. Record applicability and human approval; never fabricate evidence. Before release run `node tools/governance-gate.mjs` and existing verification commands. A structural pass is not a security or legal certification. Block release on missing, pending, failed or stale evidence; do not bypass the gate.
+
+Use `pnpm verify --release` for project release verification; it includes the governance gate. Ordinary template CI validates the gate with synthetic unit tests, not fabricated project evidence. Deployment workflows must invoke release verification before deployment. Existing projects require explicit migration approval.
