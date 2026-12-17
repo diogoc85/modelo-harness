@@ -1,0 +1,309 @@
+{
+  "version": "1.0.0",
+  "controls": [
+    {
+      "id": "EG-01",
+      "title": "Produto e PRD",
+      "sources": [
+        "A1"
+      ],
+      "trigger": "all",
+      "evidence": "PRD aprovado, requisitos e aceite rastreáveis"
+    },
+    {
+      "id": "EG-02",
+      "title": "Arquitetura e modularidade",
+      "sources": [
+        "A2",
+        "A7"
+      ],
+      "trigger": "all",
+      "evidence": "diagramas, ADRs e fronteiras de módulos"
+    },
+    {
+      "id": "EG-03",
+      "title": "Identidade e autenticação",
+      "sources": [
+        "B1",
+        "B5"
+      ],
+      "trigger": "auth",
+      "evidence": "testes de sessão, recuperação, MFA por risco e hashing seguro"
+    },
+    {
+      "id": "EG-04",
+      "title": "Autorização e privilégios",
+      "sources": [
+        "A3",
+        "B2",
+        "B38"
+      ],
+      "trigger": "auth",
+      "evidence": "matriz RBAC e testes negativos por recurso"
+    },
+    {
+      "id": "EG-05",
+      "title": "Isolamento e RLS",
+      "sources": [
+        "A4",
+        "A5"
+      ],
+      "trigger": "tenant",
+      "evidence": "testes cruzados entre tenants; RLS quando suportada, alternativa equivalente documentada"
+    },
+    {
+      "id": "EG-06",
+      "title": "Criptografia e transporte",
+      "sources": [
+        "A12",
+        "B3",
+        "B4"
+      ],
+      "trigger": "network",
+      "evidence": "TLS, HSTS quando adequado, criptografia em repouso conforme risco"
+    },
+    {
+      "id": "EG-07",
+      "title": "Segredos",
+      "sources": [
+        "A6"
+      ],
+      "trigger": "all",
+      "evidence": "scan de segredos, rotação e armazenamento seguro"
+    },
+    {
+      "id": "EG-08",
+      "title": "Validação e injeção",
+      "sources": [
+        "A17",
+        "B6",
+        "B7"
+      ],
+      "trigger": "input",
+      "evidence": "queries parametrizadas, encoding, proteção CSRF conforme arquitetura, testes negativos"
+    },
+    {
+      "id": "EG-09",
+      "title": "APIs e contratos",
+      "sources": [
+        "A16",
+        "B9"
+      ],
+      "trigger": "api",
+      "evidence": "schemas, autorização, versionamento e testes de contrato"
+    },
+    {
+      "id": "EG-10",
+      "title": "Proteção de borda",
+      "sources": [
+        "A11",
+        "B8"
+      ],
+      "trigger": "network",
+      "evidence": "rate limits, WAF e mitigação de bots conforme exposição"
+    },
+    {
+      "id": "EG-11",
+      "title": "Dependências e licenças",
+      "sources": [
+        "A23",
+        "B10",
+        "B29",
+        "B39"
+      ],
+      "trigger": "all",
+      "evidence": "inventário, auditoria de dependências, licenças e correções"
+    },
+    {
+      "id": "EG-12",
+      "title": "Privacidade e bases legais",
+      "sources": [
+        "A22",
+        "B11",
+        "B12",
+        "B13",
+        "B14"
+      ],
+      "trigger": "personal",
+      "evidence": "inventário, finalidade, base legal, minimização e aviso de privacidade"
+    },
+    {
+      "id": "EG-13",
+      "title": "Consentimento e cookies",
+      "sources": [
+        "B15",
+        "B16"
+      ],
+      "trigger": "consent",
+      "evidence": "registro, revogação e controles de cookies não essenciais quando aplicável"
+    },
+    {
+      "id": "EG-14",
+      "title": "Direitos e retenção",
+      "sources": [
+        "B17",
+        "B18",
+        "B19"
+      ],
+      "trigger": "personal",
+      "evidence": "fluxos de acesso, correção, exclusão e retenção com exceções legais"
+    },
+    {
+      "id": "EG-15",
+      "title": "Operadores e fornecedores",
+      "sources": [
+        "B20"
+      ],
+      "trigger": "processors",
+      "evidence": "contratos, responsabilidades e avaliação de terceiros"
+    },
+    {
+      "id": "EG-16",
+      "title": "Termos e identificação",
+      "sources": [
+        "B21",
+        "B26"
+      ],
+      "trigger": "consumer",
+      "evidence": "termos, identificação e canais de atendimento revisados"
+    },
+    {
+      "id": "EG-17",
+      "title": "Preço, cobrança e cancelamento",
+      "sources": [
+        "B22",
+        "B23",
+        "B24",
+        "B25"
+      ],
+      "trigger": "billing",
+      "evidence": "preços claros, consentimento de cobrança, cancelamento e reembolso aplicável"
+    },
+    {
+      "id": "EG-18",
+      "title": "Publicidade e depoimentos",
+      "sources": [
+        "B27",
+        "B28"
+      ],
+      "trigger": "marketing",
+      "evidence": "alegações verificáveis e depoimentos autênticos"
+    },
+    {
+      "id": "EG-19",
+      "title": "Transparência e autonomia IA",
+      "sources": [
+        "B30"
+      ],
+      "trigger": "ai",
+      "evidence": "limites, supervisão humana, divulgação adequada, avaliação de risco e proteção contra prompt injection"
+    },
+    {
+      "id": "EG-20",
+      "title": "Backups e recuperação",
+      "sources": [
+        "A14",
+        "B31"
+      ],
+      "trigger": "persistent",
+      "evidence": "RPO/RTO, backup e teste de restauração"
+    },
+    {
+      "id": "EG-21",
+      "title": "Observabilidade e logs",
+      "sources": [
+        "A8",
+        "B32",
+        "B33"
+      ],
+      "trigger": "all",
+      "evidence": "logs sem segredos, alertas, métricas e relato de erro com redação de dados"
+    },
+    {
+      "id": "EG-22",
+      "title": "Incidentes",
+      "sources": [
+        "B34",
+        "B35"
+      ],
+      "trigger": "all",
+      "evidence": "runbook, responsáveis, triagem e notificações conforme obrigação"
+    },
+    {
+      "id": "EG-23",
+      "title": "Auditoria e trilha",
+      "sources": [
+        "A15",
+        "B40"
+      ],
+      "trigger": "all",
+      "evidence": "eventos relevantes, integridade, acesso restrito e evidências"
+    },
+    {
+      "id": "EG-24",
+      "title": "Testes e revisão",
+      "sources": [
+        "A9",
+        "B36",
+        "B37"
+      ],
+      "trigger": "all",
+      "evidence": "unitários, integração, E2E conforme risco, revisão de código e segurança"
+    },
+    {
+      "id": "EG-25",
+      "title": "Gates de entrega",
+      "sources": [
+        "A10",
+        "A18",
+        "A24"
+      ],
+      "trigger": "all",
+      "evidence": "CI, auditoria, DoD e bloqueio por falhas materiais"
+    },
+    {
+      "id": "EG-26",
+      "title": "Ambientes e rollback",
+      "sources": [
+        "A19",
+        "A20"
+      ],
+      "trigger": "all",
+      "evidence": "isolamento, estratégia de release e reversão testada"
+    },
+    {
+      "id": "EG-27",
+      "title": "Migrações",
+      "sources": [
+        "A13"
+      ],
+      "trigger": "persistent",
+      "evidence": "migração versionada, compatibilidade e recuperação"
+    },
+    {
+      "id": "EG-28",
+      "title": "Performance",
+      "sources": [
+        "A21"
+      ],
+      "trigger": "all",
+      "evidence": "orçamento de desempenho, carga conforme risco e métricas"
+    }
+  ],
+  "triggers": {
+    "all": "sempre",
+    "auth": "identidade ou dados privados",
+    "tenant": "isolamento entre clientes",
+    "network": "serviço em rede",
+    "input": "entrada não confiável",
+    "api": "API ou integração",
+    "personal": "dados pessoais",
+    "consent": "consentimento ou cookies relevantes",
+    "processors": "terceiros operadores",
+    "consumer": "relação de consumo",
+    "billing": "cobrança",
+    "marketing": "publicidade",
+    "ai": "uso de IA",
+    "persistent": "dados persistentes"
+  }
+}
