@@ -37,6 +37,11 @@ Confirme:
 Se a inconsistência impedir implementação segura, pare o escopo afetado e reporte
 `DESIGN_HANDOFF_BLOCKED`.
 
+Para novos handoffs no Harness 2.2.0, confira o plano aprovado em
+`project-context/governance-plan.json` conforme `docs/architecture/ENGINEERING_GOVERNANCE.md`.
+Verifique versões fixadas, identidade, cobertura e aprovação humana das exclusões.
+Bloqueie handoffs incompletos e preserve contratos anteriores até aprovação de migração.
+
 ## 2. Ingerir Product Blueprint
 
 Leia apenas os artefatos relevantes ao escopo atual.

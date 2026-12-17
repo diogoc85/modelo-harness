@@ -60,3 +60,31 @@ test("mandatory control cannot be excluded", () => {
   e.controls.shift();
   assert.ok(validate(catalog, p, e, "abc").length);
 });
+
+test("policy 1.1.0 requires all 32 controls and matching evidence", () => {
+  assert.equal(catalog.version, "1.1.0");
+  assert.equal(catalog.controls.length, 32);
+  assert.equal(new Set(catalog.controls.map((c) => c.id)).size, 32);
+  const [plan, evidence] = fixture();
+  for (const patch of [
+    { policyVersion: "1.0.0" },
+    { projectId: "different" },
+    { productVersion: "2" },
+    { controls: evidence.controls.slice(1) },
+  ]) {
+    assert.ok(validate(catalog, plan, { ...evidence, ...patch }, "abc").length);
+  }
+  plan.controls.pop();
+  assert.ok(validate(catalog, plan, evidence, "abc").length);
+});
+
+test("conditional exclusions need justification and no evidence", () => {
+  const [plan, evidence] = fixture();
+  const index = catalog.controls.findIndex((c) => c.trigger === "ui");
+  plan.controls[index].applicable = false;
+  assert.ok(validate(catalog, plan, evidence, "abc").length);
+  evidence.controls.splice(index, 1);
+  assert.deepEqual(validate(catalog, plan, evidence, "abc"), []);
+  plan.controls[index].reason = " ";
+  assert.ok(validate(catalog, plan, evidence, "abc").length);
+});
