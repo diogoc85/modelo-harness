@@ -12,11 +12,16 @@ project-context/
 ├── design-to-harness-handoff.yaml
 ├── product-blueprint/
 ├── design-blueprint/
+├── governance-plan.json
 ├── figma-map.yaml
 └── implementation-handoff.md
 ```
 
 Projects may use equivalent paths when the handoff explicitly maps them.
+
+For new handoffs under Harness 2.2.0, include the approved plan at the exact path above.
+Check the pinned policy, project and product versions and every control before acceptance.
+See [Engineering Governance](../docs/architecture/ENGINEERING_GOVERNANCE.md).
 
 ## Authority
 

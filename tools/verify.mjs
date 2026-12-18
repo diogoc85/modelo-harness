@@ -11,6 +11,11 @@ const checks = [
   ["Dependency security audit", ["audit:security"]],
 ];
 
+// Release verification is fail-closed; ordinary template checks remain usable.
+if (process.argv.includes("--release")) {
+  checks.push(["Engineering governance", ["governance:gate"]]);
+}
+
 const results = [];
 for (const [name, args] of checks) {
   const startedAt = new Date();

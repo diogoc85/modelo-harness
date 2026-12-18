@@ -92,6 +92,17 @@ In integrated mode:
 - Model Harness owns technical implementation;
 - design conflicts become Design Change Requests instead of silent redesigns.
 
+## Governança no Harness 2.2.0
+
+O Software Development OS 0.3.0 distribui o [catálogo 1.1.0](docs/architecture/ENGINEERING_GOVERNANCE.md)
+com 32 controles e 74 referências. Para novos handoffs, copie o plano aprovado do Product Blueprint
+para `project-context/governance-plan.json`. Preserve as versões fixadas nos projetos existentes.
+Uma migração requer aprovação explícita e deve incluir a revisão de compatibilidade com Zod 4 e Vitest 4.
+
+Para liberar um produto, prepare `.artifacts/verification/governance-evidence.json` com evidências
+do commit atual. Execute `pnpm verify --release` e revise as evidências de forma independente.
+O CI do template testa o gate com dados sintéticos. Esses testes não comprovam conformidade de um produto.
+
 ## Segurança
 
 Não versione `.env`, bancos SQLite locais, tokens ou dados pessoais. A API deve validar entradas,
